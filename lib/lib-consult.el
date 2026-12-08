@@ -98,4 +98,12 @@
   ;; (keymap-set consult-narrow-map (concat consult-narrow-key " ?") #'consult-narrow-help)
 ;; )
 
+(use-package embark
+  :ensure t)
+
+(defun my/consult-ripgrep-export ()
+  (interactive)
+  (consult-ripgrep)
+  (embark-export))
+
 (provide 'lib-consult)

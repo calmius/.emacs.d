@@ -1,0 +1,18 @@
+* Golang dev env
+
+Download and install golang 
+https://go.dev/doc/install
+
+Set bin directory
+#+begin_src bash
+mkdir ~/.local/bin
+export GOBIN=/home/$USER/.local/bin
+#+end_src
+
+Install package to work with go code
+#+begin_src bash
+go install golang.org/x/tools/cmd/goimports@latest
+go install golang.org/x/tools/gopls@latest
+go install golang.org/x/tools/cmd/godoc@latest
+go install github.com/rogpeppe/godef@latest
+#+end_src

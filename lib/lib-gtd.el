@@ -71,13 +71,6 @@ See also `org-save-all-org-buffers'"
     (org-todo (if (= n-not-done 0) "DONE" "TODO"))))
 (add-hook 'org-after-todo-statistics-hook #'org-summary-todo)
 
-;; Olivetti-mode
-(add-hook 'org-mode-hook 'olivetti-mode)
-(add-hook 'org-agenda-mode-hook 'olivetti-mode)
-;; Use the whole window
-(add-hook 'org-capture-mode-hook 'delete-other-windows)
-(add-hook 'org-agenda-mode-hook 'delete-other-windows)
-
 ;; Agenda view
 ;; Hide tag and filename in aganda view
 (setq org-agenda-hide-tags-regexp ".")

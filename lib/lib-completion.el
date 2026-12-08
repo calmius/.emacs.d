@@ -2,7 +2,9 @@
 (use-package vertico
   :custom
   (vertico-scroll-margin 0) ;; Different scroll margin
-  (vertico-count 3) ;; Show more candidates
+  ;; Don't choose closes file when rename
+  (vertico-preselect 'prompt)
+  (vertico-count 9) ;; Show more candidates
   (vertico-resize t) ;; Grow and shrink the Vertico minibuffer
   (vertico-cycle t) ;; Enable cycling for `vertico-next/previous'
   :init

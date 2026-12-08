@@ -28,9 +28,9 @@
 			 (matcher . "CaseSensitive")))))
 
 
-(defun eglot-format-buffer-before-save ()
-  (add-hook 'before-save-hook #'eglot-format-buffer -10 t))
-(add-hook 'go-mode-hook #'eglot-format-buffer-before-save)
+;; (defun eglot-format-buffer-before-save ()
+;;   (add-hook 'before-save-hook #'eglot-format-buffer -10 t))
+;; (add-hook 'go-mode-hook #'eglot-format-buffer-before-save)
 
 (use-package eldoc-box
   :hook ((prog-mode . eldoc-box-hover-mode)

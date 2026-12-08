@@ -1,7 +1,8 @@
-;; (require 'lib-go)
+(require 'lib-go)
 (require 'lib-py)
 (require 'lib-eglot)
 (require 'lib-company)
+(require 'lib-snippets)
 
 ;; No config
 (use-package flycheck)

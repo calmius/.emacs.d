@@ -21,6 +21,7 @@
 (require 'lib-icons)
 (require 'lib-modeline)
 (require 'lib-theme)
+(require 'lib-treemacs)
 ;; Controls
 (require 'lib-xah)
 ;; Org
@@ -36,6 +37,8 @@
 (require 'lib-consult)
 (require 'lib-compile)
 (require 'lib-dired)
+(require 'lib-browser)
+(require 'lib-tabs)
 
 ;; Extra packages which don't require lots of configuration
 (use-package rainbow-mode)
@@ -48,12 +51,11 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(doom-tomorrow-night))
  '(custom-safe-themes
    '("7771c8496c10162220af0ca7b7e61459cb42d18c35ce272a63461c0fc1336015" default))
  '(org-agenda-files nil)
  '(package-selected-packages
-   '(go-mode modus-themes which-key sudo-edit rainbow-delimiters rainbow-mode smart-compile recompile-on-save consult marginalia orderless vertico recall auctex indent-bars dtrt-indent terraform-mode ansible-doc ansible yaml-mode nginx-mode dockerfile-mode lua-mode magit flycheck org-roam-ui pyvenv python-black poet-theme org-roam org-modern olivetti nerd-icons-ibuffer nerd-icons-dired nerd-icons-completion eldoc-box doom-themes doom-modeline dashboard company-box autothemer)))
+   '(treemacs embark yasnippet pdf-tools go-mode modus-themes which-key sudo-edit rainbow-delimiters rainbow-mode smart-compile recompile-on-save consult marginalia orderless vertico recall auctex indent-bars dtrt-indent terraform-mode ansible-doc ansible yaml-mode nginx-mode dockerfile-mode lua-mode magit flycheck org-roam-ui pyvenv python-black poet-theme org-roam org-modern olivetti nerd-icons-ibuffer nerd-icons-dired nerd-icons-completion eldoc-box doom-themes doom-modeline dashboard company-box autothemer)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

@@ -17,5 +17,3 @@
 
 
 (provide 'lib-company)
-
-
