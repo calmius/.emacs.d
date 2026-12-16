@@ -1,7 +1,7 @@
 (use-package treemacs
   :ensure t
   :config
-  (setq treemacs-width 30
+  (setq treemacs-width 40
         treemacs-file-follow-delay 0.05
         treemacs-follow-after-init t
 	treemacs-indentation 3)

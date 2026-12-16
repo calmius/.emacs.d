@@ -23,6 +23,13 @@
                        (company-mode 1)
                        (whitespace-mode 1))))
 
+(setq yaml-indent-offset 2)
+
+(add-hook 'yaml-mode-hook
+          (lambda ()
+            (setq-local indent-tabs-mode nil)
+            (setq-local tab-width 2)))
+
 (use-package ansible)
 (add-hook 'yaml-mode-hook '(lambda () (ansible-mode 1)))
 (use-package ansible-doc)
@@ -35,13 +42,16 @@
 (setenv "ANSIBLE_FORCE_COLOR" "0")
 
 (use-package terraform-mode
-  :custom (terraform-indent-level 4)
+  :custom
+  (terraform-indent-level 2)
+  (terraform-format-on-save t)
+
   :config
   (defun my-terraform-mode-init ()
-    ;; if you want to use outline-minor-mode
-    ;; (outline-minor-mode 1)
-    )
-  (add-hook 'terraform-mode-hook 'my-terraform-mode-init))
+    (setq-local indent-tabs-mode nil)
+    (setq-local tab-width 2))
+
+  (add-hook 'terraform-mode-hook #'my-terraform-mode-init))
 
 (use-package dtrt-indent
   :ensure t

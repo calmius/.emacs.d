@@ -1,5 +1,5 @@
 (set-frame-parameter nil 'internal-border-width 5)
-(set-frame-parameter nil 'alpha-background 90)
+(set-frame-parameter nil 'alpha-background 98)
 
 ;; Hide title bar in DE
 (add-to-list 'default-frame-alist '(undecorated . t))
@@ -12,34 +12,68 @@
 
 ;; Themes
 (use-package autothemer)
-(add-to-list 'custom-theme-load-path "~/.emacs.d/themes")
+;; (add-to-list 'custom-theme-load-path "~/.emacs.d/themes")
+
 (use-package modus-themes)
 (use-package doom-themes
   :ensure t
   :config
-  (load-theme 'doom-tomorrow-night t))
+  (load-theme 'doom-plain-dark t))
 (use-package poet-theme)
 
-(set-face-attribute 'default nil :height 170)
+;; (set-face-attribute 'default nil :family "JetBrainsMono")
+;; (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono")
+;; (set-face-attribute 'variable-pitch nil :family "JetBrainsMono")
+
+;; (with-eval-after-load 'treemacs
+;;   (dolist (face '(treemacs-root-face
+;;                   treemacs-directory-face
+;;                   treemacs-file-face))
+;;     (set-face-attribute face nil
+;;                         :family "JetBrains Mono"
+;;                         :height 80)))
 
 (with-eval-after-load 'treemacs
-  (add-hook 'treemacs-mode-hook
-            (lambda ()
-              (face-remap-add-relative 'default :height 110))))
+  ;; Use simple text-based icons instead of PNG images
+  (setq treemacs-no-png-images t)
+  (treemacs-load-theme "Default"))
 
-;; (set-face-attribute 'default nil :family "Ubuntu Mono" :height 150)
-;; (set-face-attribute 'fixed-pitch nil :family "Ubuntu Mono")
-;; (set-face-attribute 'variable-pitch nil :family "Ubuntu Mono")
+(use-package treemacs-nerd-icons
+  :ensure t
+  :after treemacs
+  :config
+  (treemacs-nerd-icons-config))
 
-;; (set-face-attribute 'default nil
-;;                     :family "Comic True Mono"
-;;                     :height 170
-;;                     :weight 'normal)
+;; Global font
+(set-face-attribute 'default nil
+                    :family "JetBrains Mono"
+                    :height 130)
 
-;; (set-face-attribute 'fixed-pitch nil
-;;                     :family "Comic True Mono"
-;;                     :height 170
-;;                     :weight 'normal)
+(set-face-attribute 'fixed-pitch nil
+                    :family "JetBrains Mono")
+
+(set-face-attribute 'variable-pitch nil
+                    :family "JetBrains Mono")
+
+
+;; Global font
+(set-face-attribute 'default nil
+                    :family "JetBrains Mono"
+                    :height 130)
+
+(set-face-attribute 'fixed-pitch nil
+                    :family "JetBrains Mono")
+
+(set-face-attribute 'variable-pitch nil
+                    :family "JetBrains Mono")
+
+
+;; Treemacs font sizes
+(with-eval-after-load 'treemacs
+
+  ;; Project names: 120
+  (set-face-attribute 'treemacs-root-face nil :height 120))
+
 
 ;; ;; Olivetti mode
 ;; (use-package olivetti

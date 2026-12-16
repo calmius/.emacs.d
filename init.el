@@ -52,10 +52,10 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("7771c8496c10162220af0ca7b7e61459cb42d18c35ce272a63461c0fc1336015" default))
+   '("28f3ac0f5fade64dc7e27abe9d32e7d85576c40940977e8e319f25055d3a28b7" "7771c8496c10162220af0ca7b7e61459cb42d18c35ce272a63461c0fc1336015" default))
  '(org-agenda-files nil)
  '(package-selected-packages
-   '(treemacs embark yasnippet pdf-tools go-mode modus-themes which-key sudo-edit rainbow-delimiters rainbow-mode smart-compile recompile-on-save consult marginalia orderless vertico recall auctex indent-bars dtrt-indent terraform-mode ansible-doc ansible yaml-mode nginx-mode dockerfile-mode lua-mode magit flycheck org-roam-ui pyvenv python-black poet-theme org-roam org-modern olivetti nerd-icons-ibuffer nerd-icons-dired nerd-icons-completion eldoc-box doom-themes doom-modeline dashboard company-box autothemer)))
+   '(treemacs-nerd-icons treemacs embark yasnippet pdf-tools go-mode modus-themes which-key sudo-edit rainbow-delimiters rainbow-mode smart-compile recompile-on-save consult marginalia orderless vertico recall auctex indent-bars dtrt-indent terraform-mode ansible-doc ansible yaml-mode nginx-mode dockerfile-mode lua-mode magit flycheck org-roam-ui pyvenv python-black poet-theme org-roam org-modern olivetti nerd-icons-ibuffer nerd-icons-dired nerd-icons-completion eldoc-box doom-themes doom-modeline dashboard company-box autothemer)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
