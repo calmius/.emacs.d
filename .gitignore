@@ -16,3 +16,13 @@ history
 recall
 recentf
 .cache
+
+# Personal settings, state and compiled files
+/custom.el
+/var/
+/etc/
+/backups/
+*.elc
+*.eln
+*~
+.#*

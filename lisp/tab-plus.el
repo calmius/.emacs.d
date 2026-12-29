@@ -23,18 +23,13 @@
 ;; ## Quick start
 ;;
 ;; Requirements:
-;; - Emacs 29.1 or later, preferably a graphical one. The buttons are images; a terminal gets
-;;   plain text fallbacks.
-;; - The icon PNGs (`close.png`, `close-dark.png`, `funnel4.png`, `funnel4-dark.png`,
-;;   `desktop2.png`) in the same directory as tab-plus.el.  In this repo they live in icons/
-;;   and install.sh copies them next to the library.
-;; - modus-themes loaded (built in since Emacs 30).  The filter button takes its color from it.
+;; - Emacs 29.1 or later. The filter uses inline SVG with a text fallback.
 ;; - A Nerd Font symbols font for the git-modified marker (U+F448), or set
 ;;   `tab-plus-git-modified-marker` to something else.
 ;; - Optional: ghostel
 ;;
 ;; ```elisp
-;; (add-to-list 'load-path "/path/to/lisp")   ; tab-plus.el and the icon PNGs
+;; (add-to-list 'load-path "/path/to/lisp")   ; tab-plus.el
 ;; (require 'tab-plus)
 ;; (tab-plus-mode 1)                           ; loading alone changes nothing
 ;;
@@ -64,7 +59,7 @@
 ;;
 ;; ![Filtering](../images/tabs-filter.png)
 ;;
-;; Click the funnel at the left of the tab line to swap the tabs for a row of filter buttons.
+;; Click the filter icon at the left of the tab line to swap the tabs for a row of filter buttons.
 ;; Picking one returns to the tabs, now limited to that group:
 ;; - *Project*: buffers in the current buffer's project (only offered inside a project).
 ;; - *Files*: buffers visiting a file.
@@ -134,7 +129,7 @@
 ;; | tab-plus-rename-view | Rename a view. |
 ;; | tab-plus-list-views | Return the view names. |
 ;; | tab-plus-reorder-buffers-by-usage | Sort the view's tabs by most recent use. |
-;; | tab-plus-select-filter-button | What the funnel does; toggles the filter row. |
+;; | tab-plus-select-filter-button | What the filter icon does; toggles the filter row. |
 ;; | tab-plus-repin-buffer | Pin the current buffer to a project root you choose. |
 ;; | tab-plus-dump-state | Debug: show frames, views and group membership in `*tab-plus-state*`. |
 ;;
@@ -265,9 +260,7 @@
 ;; `tab-line-exclude-modes` when the mode is enabled, so after changing it run
 ;; `M-x tab-plus-mode' twice (off, then on).
 ;;
-;; **The close button or filter funnel is missing or garbled.**  Their icon PNGs must sit in the
-;; same directory as the loaded tab-plus.el; copy them there (install.sh does this) and restart.
-;; A terminal Emacs can't show images at all, so it relies on text fallbacks.
+;; The filter uses text if SVG is unavailable. No external icons are needed.
 ;;
 ;; **The git marker shows as an empty box or nothing.**  The default glyph (U+F448) needs a Nerd
 ;; Font symbols font.  Install one, or choose another marker:
@@ -396,20 +389,29 @@ views) are then left out of the desktop file."
 			     (if (stringp bg) bg "white")))))
     (< (/ (apply #'+ rgb) 3.0) (/ 65535 2.0))))
 
+(defface tab-plus-action
+  '((((background light)) :foreground "#394955" :box nil :weight normal :slant normal)
+    (t :foreground "#D5DCE3" :box nil :weight normal :slant normal))
+  "Foreground for the new view and close controls."
+  :group 'faces)
+
+(defface tab-plus-action-hover
+  '((((background light)) :foreground "#285A80" :box nil :underline t)
+    (t :foreground "#AFD9FF" :box nil :underline t))
+  "Highlight a tab action under the pointer."
+  :group 'faces)
+
+(defun tab-plus--action-button (label map hint)
+  "Style LABEL as a flat tab action with MAP and hover HINT."
+  (propertize label
+              'face 'tab-plus-action
+              'keymap map
+              'mouse-face 'tab-plus-action-hover
+              'help-echo hint))
+
 (defun tab-plus--close-button ()
-  "Return the close button string using the icon matching the current theme."
-  (propertize " x "
-	      'display `(image :type png
-			       :file ,(expand-file-name
-				       (if (tab-plus--dark-background-p 'tab-line-tab-current) "close-dark.png" "close.png")
-				       tab-plus-directory)
-			       :height (0.9 . em)
-			       :face shadow
-			       :margin (2 . 0)
-			       :ascent center)
-	      'keymap tab-line-tab-close-map
-	      'mouse-face 'tab-line-close-highlight
-	      'help-echo "Click to close tab"))
+  "Return the close action for the current tab."
+  (tab-plus--action-button " × " tab-line-tab-close-map "Click to close tab"))
 
 (defun tab-plus--update-close-button ()
   "Set `tab-line-close-button' using the icon matching the current theme."
@@ -536,16 +538,8 @@ views) are then left out of the desktop file."
   "RET" #'tab-plus-new-view)
 
 (defvar tab-plus-new-view-button
-  (propertize " + "
-	      'display '(image :type xpm
-			       :file "tabs/new.xpm"
-			       :height (0.8 . em)
-			       :margin (2 . 0)
-			       :ascent center)
-	      'keymap tab-plus-new-view-keymap
-	      'mouse-face 'tab-line-highlight
-	      'help-echo "Click to add a view")
-  "Propertized \"+\" button appended to the tab line to create a new view.")
+  (tab-plus--action-button " + " tab-plus-new-view-keymap "Click to add a view")
+  "Button appended to the tab line to create a new view.")
 
 (defun tab-plus-list-views ()
   "Return a list of all the view names."
@@ -1560,9 +1554,6 @@ ORIG is the original function, FILENAME is the file being saved,
 
 ;; Preserve the directory where the script was loaded from for
 ;; use in doing relative open of resource files
-(defvar tab-plus-load-dir (file-name-directory load-file-name)
-  "Directory `tab-plus' was loaded from, used to locate icon resources.")
-
 (defvar-keymap tab-plus-filter-button-map
   :doc "Local keymap for `tab-line-mode' filter button."
   "<tab-line> <mouse-1>" #'tab-plus-select-filter-button
@@ -1579,33 +1570,48 @@ ORIG is the original function, FILENAME is the file being saved,
                   (group group)
                   (t "All")))))
 
-(defun tab-plus--add-on-filter-button (tabs)
-  "Add on filter button at the front of the TABS list via advice."
-  (let* ((group-view (window-parameter nil 'tab-line-groups))
-	 (viewp (window-parameter nil 'tab-line-views))
-	 (icon-file (cond (viewp "desktop2.png")
-			  ((tab-plus--dark-background-p 'tab-line) "funnel4-dark.png")
-			  (t "funnel4.png")))
-	 (icon-color (modus-themes-get-color-value 'bg-tab-bar t))
-	 (icon-name (format "%s%s" tab-plus-load-dir icon-file)))
+(defface tab-plus-filter-icon
+  '((((background dark)) :foreground "#A1ABB3" :box nil)
+    (t :foreground "#505C65" :box nil))
+  "Filter button when the selector is closed."
+  :group 'faces)
 
-    ;; Only prepend the filter button when in buffer-groups mode
-    (if (eq  tab-line-tabs-function 'tab-plus--get-tabs)
-	(cons
-	 (propertize "▼"
-		     'face `(:box (:line-width (0 . 4) :color ,icon-color ))
-		     'keymap tab-plus-filter-button-map
-		     'help-echo (tab-plus--filter-help-echo)
-		     'follow-link 'ignore
-		     'display `(image :type png
-				      :file ,icon-name
-				      :height (0.8 . em)
-				      :margin (3 . 0)
-				      :relief ,(if group-view -3 3)
-				      :ascent 97
-				      ))
-	 tabs)
-      tabs)))
+(defface tab-plus-filter-open
+  '((((background dark)) :foreground "#80A2BD" :box nil)
+    (t :foreground "#35658A" :box nil))
+  "Filter button when the selector is open."
+  :group 'faces)
+
+(defun tab-plus--filter-control ()
+  "Draw a compact filter with a padded click target."
+  (let* ((open (or (window-parameter nil 'tab-line-groups)
+                   (window-parameter nil 'tab-line-views)))
+         (face (if open 'tab-plus-filter-open 'tab-plus-filter-icon))
+         (button (propertize (if open " − " " ≡ ")
+                             'face face
+                             'keymap tab-plus-filter-button-map
+                             'help-echo (tab-plus--filter-help-echo)
+                             'pointer 'hand
+                             'follow-link 'ignore))
+         (icon
+          (when (and (display-graphic-p) (image-type-available-p 'svg))
+            (ignore-errors
+              (let* ((rgb (color-values (face-foreground face nil t)))
+                     (ink (apply #'format "#%02x%02x%02x"
+                                 (mapcar (lambda (v) (/ v 257)) rgb)))
+                     (size (max 14 (round (* 0.8 (frame-char-height)))))
+                     (svg (format "<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 16 16'><path d='M2 4H14 M4 8H12 M6 12H10' fill='none' stroke='%s' stroke-width='1.4' stroke-linecap='round'/></svg>"
+                                  size size ink)))
+                (create-image svg 'svg t :ascent 'center :relief 0
+                              :margin (cons (frame-char-width) 0)))))))
+    (when icon (put-text-property 0 (length button) 'display icon button))
+    button))
+
+(defun tab-plus--add-on-filter-button (tabs)
+  "Prepend the filter control to TABS in tab-plus mode."
+  (if (eq tab-line-tabs-function 'tab-plus--get-tabs)
+      (cons (tab-plus--filter-control) tabs)
+    tabs))
 
 ;; Update the current tabline. Used as a theme load hook.
 (defun tab-plus--force-update (_theme)

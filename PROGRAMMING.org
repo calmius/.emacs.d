@@ -1,0 +1,22 @@
+#+title: Programming in Emacs
+
+* File detection
+Playbooks, standard role paths, group_vars, host_vars, and YAML under an
+ansible.cfg get Ansible tools. For a new empty YAML file outside these
+paths, use M-x my-ansible-yaml-mode. M-x yaml-mode selects ordinary YAML for the buffer.
+C-c SPC requests completion. TAB accepts a suggestion. The first local
+Ansible buffer starts an asynchronous ansible-doc scan. Run
+M-x my-ansible-refresh-modules after installing collections. The index
+covers ansible.* modules in the user environment. Eglot handles other
+names and options. The Ansible Eglot event log is disabled for speed.
+
+nginx.conf, files under nginx/sites-enabled and nginx/sites-available,
+and .conf files in an nginx directory use nginx-mode. Use M-x nginx-mode
+for an unusual filename.
+
+* Maintenance
+Edit config/programming/programming-eglot.el for server selection, config/programming/programming-ansible.el for
+detection and completion, and config/editing/editing-xah.el for key bindings.
+Customize writes to custom.el. Keep the GTD agenda list in config/org/org-gtd-config.el.
+Use M-x emacs-init-time for startup timing. M-x eglot-events-buffer
+shows server events for connections with logging enabled.

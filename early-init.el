@@ -8,22 +8,7 @@
           (lambda ()
             (setq gc-cons-threshold (* 20 1024 1024))))
 
-;;; Performance
-
-;; Reduce rendering/line scan work by not rendering cursors or regions in
-;; non-focused windows.
-(setq-default cursor-in-non-selected-windows nil)
-(setq highlight-nonselected-windows nil)
-
-;; Disable warnings from the legacy advice API. They aren't useful.
-(setq ad-redefinition-action 'accept)
-
-;; By default, Emacs "updates" its ui more often than it needs to
-(setq idle-update-delay 1.0)
-
-;; Font compacting can be very resource-intensive, especially when rendering
-;; icon fonts on Windows. This will increase memory usage.
-(setq inhibit-compacting-font-caches t)
+;;; Startup and frame defaults
 
 ;; Without this, Emacs will try to resize itself to a specific column size
 (setq frame-inhibit-implied-resize t)
@@ -50,8 +35,7 @@
 ;; `inhibit-startup-screen', but it would still initialize anyway.
 (advice-add #'display-startup-screen :override #'ignore)
 
-;; Shave seconds off startup time by starting the scratch buffer in
-;; `fundamental-mode'
+;; Start with an empty scratch buffer.
 (setq initial-major-mode 'lisp-interaction-mode
       initial-scratch-message nil)
 
@@ -88,28 +72,6 @@
 
 (when (fboundp 'horizontal-scroll-bar-mode)
   (horizontal-scroll-bar-mode -1))
-
-;;; Convinience
-
-(setq make-backup-files nil)
-(setq auto-save-default nil)
-(defalias 'yes-or-no-p 'y-or-n-p)
-(setq confirm-kill-emacs 'y-or-n-p)
-;; Enables navigation and editing by subwords.
-(global-subword-mode 1)
-;; Prevents sudden recentering of the cursor when scrolling
-(setq scroll-conservatively 100)
-;; IBuffer default
-(setq ibuffer-expert t)
-;; Run aliases in shell-command
-(setq shell-command-switch "-ic")
-;; GNU style indentation
-(setq c-default-style "linux"
-      c-basic-offset 4)
-;; Produce backtraces when errors occur: can be helpful to diagnose startup issues
-;; (setq debug-on-error t)
-;; Ignore native compile warning
-(setq warning-minimum-level :emergency)
 
 (provide 'early-init)
 ;;; early-init.el ends here

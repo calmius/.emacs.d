@@ -1,6 +1,56 @@
+#+title: Personal Emacs configuration
+
+* Getting around
+Start with [[file:init.el][init.el]] to see the load order. [[file:early-init.el][early-init.el]] runs before the first
+frame and controls startup garbage collection and frame defaults.
+Use [[file:PROGRAMMING.org][the programming guide]] for file detection and completion.
+
+| Directory | What to change |
+|-----------+----------------|
+| [[file:config/core/][config/core]] | Packages, PATH, state files, performance and global shortcuts |
+| [[file:config/ui/][config/ui]] | Theme, fonts, modeline, dashboard, tabs, icons and Treemacs |
+| [[file:config/editing/][config/editing]] | Xah Fly Keys, Company, Consult, completion, snippets and text layout |
+| [[file:config/programming/][config/programming]] | Eglot, language modes, Ansible detection and formatting |
+| [[file:config/org/][config/org]] | Agenda, GTD, capture templates, notifications and Org-roam |
+| [[file:config/tools/][config/tools]] | Magit, Dired, EWW, LaTeX, compilation and Recall |
+
+Add a module by matching its filename to its provided feature, then require
+it in init.el. Put package hooks in the module that owns the feature.
+Use M-x emacs-init-time to measure startup and emacs --debug-init to
+diagnose startup failures.
+
+* Local files and portability
+- lisp/ contains the local Xah and tab-plus implementations. Keep their
+  original filenames. Dashboard images and quotes live in assets/dashboard/.
+- themes/ is available for local themes. Personal snippets stay in snippets/.
+- etc/bookmarks holds bookmarks. var/ holds history, recentf and Recall state.
+  The Org-roam database and Org ID locations retain their original paths.
+- Customize writes to custom.el. Git ignores it and local state. Keep shared
+  settings in config/. Automatic backups and autosave remain disabled as in
+  the original setup. The reserved backups/ directory is used if enabled.
+- On another machine check org-directory in config/org/org-gtd-config.el
+  and the notes directory in config/org/org-roam-config.el. The existing
+  directory name managment is intentional.
+- Use Emacs 29 or later with GNU ELPA and MELPA. Install JetBrains Mono and
+  Nerd Fonts for the current appearance. External programs must be on PATH.
+
+* External tools
+| Workflow | Commands |
+|----------+----------|
+| Go | go, gopls, goimports, godoc |
+| Python | pylsp or jedi-language-server, black |
+| Ansible | ansible, ansible-doc, ansible-lint, ansible-language-server |
+| Nginx | nginx-language-server |
+| Terraform | terraform |
+| Search and Git | rg, git |
+
+The current Ubuntu setup uses pipx for python-lsp-server, nginx-language-server
+and ansible-lint. The Ansible server is the npm package
+@ansible/ansible-language-server with a private Node.js runtime.
+
 * Golang dev env
 
-Download and install golang 
+Download and install golang
 https://go.dev/doc/install
 
 Set bin directory
